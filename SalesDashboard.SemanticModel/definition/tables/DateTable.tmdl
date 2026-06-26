@@ -1,0 +1,41 @@
+table DateTable
+	lineageTag: 2ded788d-af50-4a6c-88de-475ba7ce2bb0
+
+	column Date
+		formatString: General Date
+		lineageTag: bf88a315-3163-4528-93c5-85b2a75f2b8d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: eadea2ab-a573-464f-92be-b463884e75ce
+			defaultHierarchy: LocalDateTable_0392ce88-f052-49fe-8808-f356082eb688.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DateTable[Date])
+		formatString: 0
+		lineageTag: 5df3fa01-7306-4308-9de8-d936a630a0ec
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH(DateTable[Date])
+		formatString: 0
+		lineageTag: fba45a86-27be-45f6-9f6e-e83ab75ef667
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source =
+				CALENDAR(
+				    DATE(YEAR(MIN(Product_Tbl[ Date Added])),1,1),
+				    DATE(YEAR(MAX(Product_Tbl[ Date Added])),12,31)
+				)
+
+	annotation PBI_Id = ccb08e11a16d477195c568c104287e06
+
