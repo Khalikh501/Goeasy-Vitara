@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d5e96a0f97b3d5843706",
+  "position": {
+    "x": 9.4488915545918015,
+    "y": 289.13608157050913,
+    "z": 1,
+    "height": 281.5769683268357,
+    "width": 292.91563819234585,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product_Tbl"
+                    }
+                  },
+                  "Property": " Category"
+                }
+              },
+              "queryRef": "Product_Tbl. Category",
+              "nativeQueryRef": " Category"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Product_Tbl"
+                        }
+                      },
+                      "Property": " Price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Product_Tbl. Price)",
+              "nativeQueryRef": "Sum of  Price"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a2d617fc71265c42931e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Product_Tbl"
+              }
+            },
+            "Property": " Category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8196af48be84c36210dd",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Product_Tbl"
+                  }
+                },
+                "Property": " Price"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
