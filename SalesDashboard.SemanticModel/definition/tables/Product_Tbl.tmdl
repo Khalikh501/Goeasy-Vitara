@@ -1,0 +1,88 @@
+table Product_Tbl
+	lineageTag: 359846fe-9cfe-4ee5-b3a5-2d105faf63bc
+
+	measure 'Total Cost' = SUM(Product_Tbl[ Price])
+		lineageTag: e50611fa-cf8f-4b09-82ec-2da0856a0696
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65f7a6bb-9951-4600-8b5b-04a28fca6517
+		summarizeBy: count
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Product Name'
+		dataType: string
+		lineageTag: 496584f4-e47b-43dc-9ae1-5ebfa219b25c
+		summarizeBy: none
+		sourceColumn: " Product Name"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Category'
+		dataType: string
+		lineageTag: 6a204bc5-748e-4ab3-9eaf-2231a646de60
+		summarizeBy: none
+		sourceColumn: " Category"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Price'
+		dataType: double
+		lineageTag: 543ecc2c-3b6a-463c-80aa-4401ebff825e
+		summarizeBy: sum
+		sourceColumn: " Price"
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' Quantity in Stock'
+		dataType: int64
+		formatString: 0
+		lineageTag: f97509fc-e421-453c-bfe3-829ac4bc95d3
+		summarizeBy: sum
+		sourceColumn: " Quantity in Stock"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Discount'
+		dataType: double
+		lineageTag: 225e2397-9008-4592-b55c-3f50842fbb0d
+		summarizeBy: sum
+		sourceColumn: " Discount"
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' Date Added'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 288f005b-038b-466a-94f8-05fa8a66012e
+		summarizeBy: none
+		sourceColumn: " Date Added"
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Product_Tbl = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sindh\Downloads\Datasets\Datasets\01. Sample Dataset 01.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product ID", Int64.Type}, {" Product Name", type text}, {" Category", type text}, {" Price", type number}, {" Quantity in Stock", Int64.Type}, {" Discount", type number}, {" Date Added", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

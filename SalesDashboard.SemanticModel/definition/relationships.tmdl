@@ -1,0 +1,9 @@
+relationship eadea2ab-a573-464f-92be-b463884e75ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_0392ce88-f052-49fe-8808-f356082eb688.Date
+
+relationship 6c33e079-3a60-9c01-8832-29790394c850
+	fromColumn: Product_Tbl.' Date Added'
+	toColumn: DateTable.Date
+
